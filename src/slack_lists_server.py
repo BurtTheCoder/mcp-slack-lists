@@ -105,7 +105,7 @@ class SlackListsClient:
         if cursor:
             params["cursor"] = cursor
         
-        return await self._make_request("GET", "slackLists.items.list", params=params)
+        return await self._make_request("POST", "slackLists.items.list", json=params)
     
     async def get_all_list_items(self, list_id: str) -> List[Dict[str, Any]]:
         """Get all items from a Slack List (handles pagination)"""
